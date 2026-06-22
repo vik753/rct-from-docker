@@ -1,0 +1,27 @@
+services:
+  frontend:
+    build: ./frontend
+    image: frontend:1.0.0
+    container_name: frontend
+    command: npm run dev
+    # volumes:
+    #   # Sync source code
+    #   - ./frontend:/usr/src/app
+    #   # Isolate container's node_modules from the host
+    #   - /usr/src/app/node_modules
+    ports:
+      - "3000:3000"
+    # Instead volumes use develop.watch
+    develop:
+      watch:
+        # 1. sinc hosts' code
+        - action: sync
+          path: ./frontend
+          target: /usr/src/app
+          ignore:
+            - ./frontend/node_modules
+            - ./frontend/.git
+
+        # 2. auto rebuild when package.json was changed
+        - action: rebuild
+          path: ./frontend/package.json

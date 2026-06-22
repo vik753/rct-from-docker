@@ -1,0 +1,27 @@
+{
+  // The name of your dev environment
+  "name": "React Vite Dev Environment",
+
+  // Point to your existing docker-compose file
+  "dockerComposeFile": "../compose.yml",
+
+  // The service name from your compose.yml
+  "service": "frontend",
+
+  // The working directory inside the container
+  "workspaceFolder": "/usr/src/app",
+
+  // Customizing VS Code specific settings for this container
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "dsznajder.es7-react-js-snippets"
+      ]
+    }
+  }
+}
